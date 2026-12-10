@@ -43,17 +43,20 @@ jobs:
             process.exit(1);
           }
 
-          const expectedMirror = fs
-            .readFileSync(sourcePath, 'utf8')
-            .replaceAll('"./assets/', '"../assets/');
-          const actualMirror = fs.readFileSync(mirrorPath, 'utf8');
+          const source = JSON.parse(fs.readFileSync(sourcePath, 'utf8'));
+          const mirror = JSON.parse(fs.readFileSync(mirrorPath, 'utf8'));
+          // Each ecosystem has its own manifest fields; compare only shared metadata.
+          const sharedFields = [
+            '$schema', 'name', 'displayName', 'version', 'description',
+            'author', 'homepage', 'keywords',
+          ];
 
-          if (actualMirror !== expectedMirror) {
-            console.error(
-              `${mirrorPath} is out of sync with ${sourcePath}. Copy the manifest and update its asset paths from ./assets/ to ../assets/.`,
-            );
-            process.exit(1);
+          for (const field of sharedFields) {
+            if (JSON.stringify(source[field]) !== JSON.stringify(mirror[field])) {
+              console.error(`${mirrorPath} field ${field} differs from ${sourcePath}.`);
+              process.exit(1);
+            }
           }
 
-          console.log(`${mirrorPath} is updated and in sync with ${sourcePath}.`);
+          console.log(`${mirrorPath} shares the common metadata from ${sourcePath}.`);
           NODE

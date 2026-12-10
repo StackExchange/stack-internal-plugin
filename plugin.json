@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "stack-internal-plugin",
   "displayName": "Stack Internal",
-  "version": "1.0.2",
+  "version": "1.0.6",
   "description": "Access trusted knowledge",
   "author": {
     "name": "Stack Exchange, Inc.",
@@ -106,7 +106,7 @@
             "TR", "TT", "TV", "TW", "TZ", "UA", "UG", "UM", "US", "UY", "UZ", "VA",
             "VC", "VG", "VI", "VN", "VU", "WF", "WS", "YT", "ZA", "ZM"
           ],
-          "release_notes": "Plugin is now bundled with skill to improve MCP search capabilities."
+          "release_notes": "Claude regional connectors now match organization names; search uses US by default and never switches regions after a failure."
         }
       }
     }
