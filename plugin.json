@@ -106,7 +106,7 @@
             "TR", "TT", "TV", "TW", "TZ", "UA", "UG", "UM", "US", "UY", "UZ", "VA",
             "VC", "VG", "VI", "VN", "VU", "WF", "WS", "YT", "ZA", "ZM"
           ],
-          "release_notes": "Simplified the Claude MCP connection setup and clarified connector data handling."
+          "release_notes": "Clarified Claude connector setup and data handling."
         }
       }
     }

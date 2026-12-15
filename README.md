@@ -10,12 +10,12 @@ This plugin follows the [Agent Plugins 1.0.0 manifest standard](https://agent-pl
 
 - `plugin.json` declares the plugin's name and metadata.
 - `mcp.json` declares the MCP server for Agent Plugins.
-- `.mcp.json` declares the MCP connector for Claude.
+- `.mcp.json` declares the MCP connectors for Claude.
 - `skills/search/SKILL.md` guides AI Agents' search and source-reading workflow.
 
 ## Connect in Claude
 
-Install this plugin and connect **Stack Internal MCP** on its **Connectors** page. If your organization already provides a Stack Internal connector for your workspace, you can use that connection with the search skill. On Team and Enterprise plans, an organization owner must make the connector available to members; each member then connects with their own account.
+Install this plugin and connect the Stack Internal MCP connector for your workspace on its **Connectors** page. If you do not know which connector your workspace uses, ask your organization owner before connecting. On Team and Enterprise plans, an organization owner must make the connector available to members; each member then connects with their own account.
 
 The plugin sends search requests to the connected Stack Internal MCP server, and the server returns results to Claude. Claude's handling of that content follows your Anthropic plan and settings. See [Claude connector data handling](https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities) and the [Stack Internal privacy notice](https://policies.stackoverflow.co/internal/privacy-notice/).
 
@@ -30,7 +30,7 @@ The [current server](https://support.stackinternal.com/support/solutions/article
 ## Ecosystem dependent differences
 
 - OpenAI Plugin utilizes `extensions` in `plugin.json` to define the marketplace listing.
-- Claude Plugin requires a `plugin.json` and `icon.png` in the `.claude-plugin` directory for marketplace listing. Its `.mcp.json` declares one connector.
+- Claude Plugin requires a `plugin.json` and `icon.png` in the `.claude-plugin` directory for marketplace listing. Its `.mcp.json` declares the connectors.
 
 ## License
 

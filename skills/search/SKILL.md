@@ -3,7 +3,11 @@ name: search
 description: Search Stack Internal when the user asks about their organization's knowledge, policies, technical decisions, or documentation, or explicitly asks to look something up in Stack Internal.
 ---
 
-Use the Stack Internal MCP connector enabled for the user's workspace. If the user names a connected Stack Internal connector, use that one. If exactly one is connected, use it. If multiple are connected and the intended workspace is unclear, ask which to use before searching; do not probe them to guess. If none is connected, explain that the user must connect a Stack Internal MCP connector first.
+Choose exactly one regional Stack Internal MCP connector before making any tool call:
+
+- If the user says their workspace is EU-hosted, or its region is already known to be EU, use `Stack Internal MCP EU` only.
+- Otherwise use `Stack Internal MCP US` only. US is the default when no EU region is specified or known.
+- Do not try the other region first or fall back to it after a connection, authentication, or search failure. The presence or failure of a connector does not establish the workspace's region. If the selected connector is unavailable, explain which one needs to be connected and stop.
 
 Use only the selected connector's tools for the following steps.
 
