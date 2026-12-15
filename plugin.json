@@ -15,7 +15,7 @@
       "interface": {
         "displayName": "Stack Internal",
         "shortDescription": "Access trusted knowledge",
-        "longDescription": "This plugin connects ChatGPT and Codex to your trusted Stack Internal knowledge without breaking focus. Get the answers you need where you work, as you work. Brought to you by Stack Overflow.",
+        "longDescription": "This plugin connects ChatGPT and Codex to your trusted Stack Internal knowledge without breaking focus. Get the answers you need where you work, as you work. Brought to you by Stack Overflow. Available in the United States.",
         "developerName": "Stack Exchange, Inc.",
         "category": "Productivity",
         "capabilities": ["Read"],
@@ -106,7 +106,7 @@
             "TR", "TT", "TV", "TW", "TZ", "UA", "UG", "UM", "US", "UY", "UZ", "VA",
             "VC", "VG", "VI", "VN", "VU", "WF", "WS", "YT", "ZA", "ZM"
           ],
-          "release_notes": "Clarified Claude connector setup and data handling."
+          "release_notes": "Clarified Stack Internal regional MCP hosting and Claude connector data-handling boundaries."
         }
       }
     }
