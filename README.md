@@ -9,22 +9,17 @@ This plugin follows the [Agent Plugins 1.0.0 manifest standard](https://agent-pl
 ## Contents
 
 - `plugin.json` declares the plugin's name and metadata.
-- `mcp.json` declares the default US MCP server for Agent Plugins.
-- `.mcp.json` declares the US and EU MCP connectors for Claude.
+- `mcp.json` declares the MCP server for Agent Plugins.
+- `.mcp.json` declares the MCP connector for Claude.
 - `skills/search/SKILL.md` guides AI Agents' search and source-reading workflow.
 
-## MCP addresses and data handling
+## Connect in Claude
 
-Stack Internal offers separate MCP addresses for US- and EU-hosted workspaces:
+Install this plugin and connect **Stack Internal MCP** on its **Connectors** page. If your organization already provides a Stack Internal connector for your workspace, you can use that connection with the search skill. On Team and Enterprise plans, an organization owner must make the connector available to members; each member then connects with their own account.
 
-- **United States (default):** `https://mcp.stackinternal.com`
-- **European Union:** `https://mcp.eu.stackinternal.com`
+The plugin sends search requests to the connected Stack Internal MCP server, and the server returns results to Claude. Claude's handling of that content follows your Anthropic plan and settings. See [Claude connector data handling](https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities) and the [Stack Internal privacy notice](https://policies.stackoverflow.co/internal/privacy-notice/).
 
-Each MCP address connects to the Stack Internal regional application and data plane assigned to your workspace. Stack Internal's regional hosting commitment applies to that application and data plane, subject to your service agreement. When you use the plugin in Claude, Claude sends the request and receives the result through Anthropic's infrastructure. Choosing a Stack Internal MCP address does not control where Claude processes or stores prompts, results, or conversation data. See [Stack Internal regional hosting](https://support.stackinternal.com/support/solutions/articles/22000296699-stack-internal-regional-hosting-and-resilience) and [Claude connector data handling](https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities).
-
-In Claude, install this plugin and connect only the entry that matches your workspace's region in the plugin's **Connectors** section: **Stack Internal MCP US** for a US-hosted workspace, or **Stack Internal MCP EU** for an EU-hosted workspace. US is the default when no EU region is specified or known. The search skill uses only that region's connector and does not switch to the other region if a connection or search fails. The plugin does not detect your workspace's region automatically. On Team and Enterprise plans, an organization owner must make the regional connector available to members; each member then connects with their own account.
-
-For other Agent Plugin clients, `mcp.json` uses the US address by default; change that URL to the EU address before installing for an EU-hosted workspace. The server runs at the root URL; do not append `/mcp`. See the [MCP server overview](https://support.stackinternal.com/support/solutions/articles/22000295773-mcp-server-overview) and [Stack Internal privacy notice](https://policies.stackoverflow.co/internal/privacy-notice/).
+For other Agent Plugin clients, configure `mcp.json` with the MCP server address for your workspace before installing. The server runs at the root URL; do not append `/mcp`.
 
 ## Configure and test
 
@@ -35,7 +30,7 @@ The [current server](https://support.stackinternal.com/support/solutions/article
 ## Ecosystem dependent differences
 
 - OpenAI Plugin utilizes `extensions` in `plugin.json` to define the marketplace listing.
-- Claude Plugin requires a `plugin.json` and `icon.png` in the `.claude-plugin` directory for marketplace listing. Its `.mcp.json` lists both regional connectors.
+- Claude Plugin requires a `plugin.json` and `icon.png` in the `.claude-plugin` directory for marketplace listing. Its `.mcp.json` declares one connector.
 
 ## License
 

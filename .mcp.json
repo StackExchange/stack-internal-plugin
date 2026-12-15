@@ -1,13 +1,9 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
   "mcpServers": {
-    "Stack Internal MCP US": {
+    "Stack Internal MCP": {
       "type": "streamable-http",
       "url": "https://mcp.stackinternal.com"
-    },
-    "Stack Internal MCP EU": {
-      "type": "streamable-http",
-      "url": "https://mcp.eu.stackinternal.com"
     }
   }
 }
