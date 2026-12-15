@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "stack-internal-plugin",
   "displayName": "Stack Internal",
-  "version": "1.0.7",
+  "version": "1.0.8",
   "description": "Access trusted knowledge",
   "author": {
     "name": "Stack Exchange, Inc.",
@@ -15,7 +15,7 @@
       "interface": {
         "displayName": "Stack Internal",
         "shortDescription": "Access trusted knowledge",
-        "longDescription": "This plugin connects ChatGPT and Codex to your trusted Stack Internal knowledge without breaking focus. Get the answers you need where you work, as you work. Brought to you by Stack Overflow. Available in the United States.",
+        "longDescription": "This plugin connects ChatGPT and Codex to your trusted Stack Internal knowledge without breaking focus. Get the answers you need where you work, as you work. Brought to you by Stack Overflow.",
         "developerName": "Stack Exchange, Inc.",
         "category": "Productivity",
         "capabilities": ["Read"],
@@ -106,7 +106,7 @@
             "TR", "TT", "TV", "TW", "TZ", "UA", "UG", "UM", "US", "UY", "UZ", "VA",
             "VC", "VG", "VI", "VN", "VU", "WF", "WS", "YT", "ZA", "ZM"
           ],
-          "release_notes": "Clarified Stack Internal regional MCP hosting and Claude connector data-handling boundaries."
+          "release_notes": "Clarified Claude connector setup and data handling."
         }
       }
     }
